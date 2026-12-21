@@ -10,9 +10,9 @@
  * SPDX-License-Identifier: GPL-3.0-only
  */
 
-import type { AirQualityLevel, AnimationName, PresetAlign } from "./types";
+import type { AirQualityLevel, AnimationName, Orientation, PresetAlign } from "./types";
 
-export const CARD_VERSION = "2.3.1";
+export const CARD_VERSION = "2.4.0";
 
 export const CARD_NAME = "air-purifier-card";
 export const EDITOR_NAME = `${CARD_NAME}-editor`;
@@ -57,6 +57,11 @@ export const PRESET_ALIGN: Record<PresetAlign, string> = {
   left: "flex-start",
   center: "center",
   right: "flex-end",
+};
+
+export const ORIENTATION_LABELS: Record<Orientation, string> = {
+  horizontal: "Horizontal",
+  vertical: "Vertical (half width)",
 };
 
 /** Slowest and fastest full turn of the dial, in seconds. */

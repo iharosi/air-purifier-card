@@ -49,6 +49,8 @@ export type AnimationName =
 
 export type PresetAlign = "left" | "center" | "right";
 
+export type Orientation = "horizontal" | "vertical";
+
 export interface AirPurifierCardConfig extends LovelaceCardConfig {
   /** Entity in the `fan` domain, providing power and percentage. */
   fan: string;
@@ -63,6 +65,8 @@ export interface AirPurifierCardConfig extends LovelaceCardConfig {
   show_presets: boolean;
   presets: number[];
   preset_align: PresetAlign;
+  /** `vertical` stacks everything at half the width. */
+  orientation: Orientation;
 }
 
 export interface AirQualityLevel {

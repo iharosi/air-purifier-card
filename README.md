@@ -4,10 +4,11 @@ A compact, animated Lovelace card for a fan-based air purifier. The fan blades
 spin faster as the speed goes up, and the whole card is tinted by the current
 PM2.5 reading.
 
-![Air Purifier Card in light and dark themes](images/screenshot.png)
+![Air Purifier Card, horizontal and vertical, in light and dark themes](images/screenshot.png)
 
 ![type: custom:air-purifier-card](https://img.shields.io/badge/type-custom%3Aair--purifier--card-03a9f4)
 
+- Horizontal, or a vertical layout at half the width
 - Power toggle (tap the fan or the power button)
 - 0–100 % speed slider + optional preset pills
 - Live fan RPM and PM2.5 chips (tap for more-info)
@@ -51,7 +52,22 @@ pm25: sensor.office_air_quality_sensor_pm_summary
 | `animation` | string | `blades` | Dial animation, see below |
 | `show_presets` | boolean | `true` | Show the preset speed pills |
 | `presets` | list | `[25, 50, 75, 100]` | Preset percentages |
-| `preset_align` | string | `left` | Preset row alignment: `left`, `center` or `right` |
+| `preset_align` | string | `left` | Preset row alignment: `left`, `center` or `right` (horizontal only) |
+| `orientation` | string | `horizontal` | `horizontal`, or `vertical`, see below |
+
+## Orientation
+
+```yaml
+type: custom:air-purifier-card
+fan: fan.air_purifier_1_pwm_fan
+orientation: vertical
+```
+
+The vertical card has the same controls stacked under a larger dial, and its
+preset pills share the full width. In a **sections** dashboard it takes 6 of the
+12 columns, so two fit side by side. A size you set yourself in the card's
+**Layout** tab wins over that. In a **masonry** dashboard Home Assistant sets the
+width, so put two in a horizontal stack.
 
 ## Animations
 

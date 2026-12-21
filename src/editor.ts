@@ -13,7 +13,7 @@
 import { LitElement, html, nothing, type TemplateResult } from "lit";
 import { customElement, property, state } from "lit/decorators.js";
 
-import { ANIMATION_LABELS, ANIMATION_NAMES, EDITOR_NAME } from "./const";
+import { ANIMATION_LABELS, ANIMATION_NAMES, EDITOR_NAME, ORIENTATION_LABELS } from "./const";
 import type { AirPurifierCardConfig, HomeAssistant } from "./types";
 import { fireEvent } from "./utils";
 
@@ -35,6 +35,18 @@ const SCHEMA: HaFormSchema[] = [
       { name: "rpm", selector: { entity: { domain: "sensor" } } },
       { name: "pm25", selector: { entity: { domain: "sensor" } } },
     ],
+  },
+  {
+    name: "orientation",
+    selector: {
+      select: {
+        mode: "dropdown",
+        options: Object.entries(ORIENTATION_LABELS).map(([value, label]) => ({
+          value,
+          label,
+        })),
+      },
+    },
   },
   {
     name: "animation",
@@ -75,6 +87,7 @@ const LABELS: Record<string, string> = {
   fan: "Fan entity (required)",
   rpm: "Fan speed sensor (RPM)",
   pm25: "Air quality sensor (PM2.5)",
+  orientation: "Orientation",
   animation: "Animation",
   show_presets: "Show speed presets",
   preset_align: "Preset alignment",
@@ -84,9 +97,9 @@ const LABELS: Record<string, string> = {
 export class AirPurifierCardEditor extends LitElement {
   @property({ attribute: false }) public hass?: HomeAssistant;
 
-  @state() private _config?: AirPurifierCardConfig;
+  @state() private _config?: Partial<AirPurifierCardConfig>;
 
-  public setConfig(config: AirPurifierCardConfig): void {
+  public setConfig(config: Partial<AirPurifierCardConfig>): void {
     this._config = config;
   }
 
@@ -96,7 +109,7 @@ export class AirPurifierCardEditor extends LitElement {
     return html`
       <ha-form
         .hass=${this.hass}
-        .data=${this._config}
+        .data=${{ orientation: "horizontal", ...this._config }}
         .schema=${SCHEMA}
         .computeLabel=${(schema: HaFormSchema) => LABELS[schema.name] ?? schema.name}
         @value-changed=${this._valueChanged}
@@ -106,7 +119,12 @@ export class AirPurifierCardEditor extends LitElement {
 
   private _valueChanged(ev: CustomEvent<{ value: AirPurifierCardConfig }>): void {
     ev.stopPropagation();
-    fireEvent(this, "config-changed", { config: ev.detail.value });
+    const config: Partial<AirPurifierCardConfig> = { ...ev.detail.value };
+    // Horizontal is the default, so keep it out of the YAML.
+    if (!config.orientation || config.orientation === "horizontal") {
+      delete config.orientation;
+    }
+    fireEvent(this, "config-changed", { config });
   }
 }
 

@@ -94,11 +94,22 @@ export class AirPurifierCard extends LitElement {
         config.preset_align && config.preset_align in PRESET_ALIGN
           ? (config.preset_align as PresetAlign)
           : "left",
+      orientation: config.orientation === "vertical" ? "vertical" : "horizontal",
     };
   }
 
+  /** Masonry height, in units of 50px. */
   public getCardSize(): number {
-    return 2;
+    return this._isVertical() ? 6 : 2;
+  }
+
+  /** Default size in a sections dashboard, whose sections are 12 columns wide. */
+  public getGridOptions(): { columns: number; rows: "auto" } {
+    return { columns: this._isVertical() ? 6 : 12, rows: "auto" };
+  }
+
+  private _isVertical(): boolean {
+    return this._config?.orientation === "vertical";
   }
 
   /** Drop the dragged value once Home Assistant reports it back. */
@@ -126,7 +137,7 @@ export class AirPurifierCard extends LitElement {
 
     return html`
       <ha-card
-        class=${classMap({ unavailable })}
+        class=${classMap({ unavailable, vertical: this._isVertical() })}
         style=${styleMap(accent ? { "--ap-accent": accent } : {})}
       >
         <div class="row">

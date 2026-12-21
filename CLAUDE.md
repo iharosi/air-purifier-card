@@ -44,8 +44,11 @@ dist/air-purifier-card.js the committed bundle, what HACS installs
   quality dot keeps its colour in the off state.
 - **Every file in `src/` starts with the GPL-3.0-only header** (copy it from
   any existing file). The project is GPL-3.0-only, not -or-later.
-- **Unknown `animation` or `preset_align` values fall back** to `blades` and
-  `left` instead of throwing.
+- **Orientation is CSS only.** `orientation: vertical` adds a `vertical` class to
+  the same markup, and halves the columns in `getGridOptions()`. Check both
+  orientations, vertical down to 170px wide, when changing the layout.
+- **Unknown `animation`, `preset_align` or `orientation` values fall back** to
+  `blades`, `left` and `horizontal` instead of throwing.
 
 ## Releases
 
